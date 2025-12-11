@@ -1,0 +1,115 @@
+[
+  {
+    "id": 1,
+    "user_input": "Hola, busco un auto Toyota",
+    "expected_intent": "search_car",
+    "expected_tools": ["search_catalog"],
+    "expected_response_contains": ["Toyota"],
+    "validation": {
+      "should_use_search_catalog": true,
+      "should_not_hallucinate": true
+    }
+  },
+  {
+    "id": 2,
+    "user_input": "Qué garantías ofrecen?",
+    "expected_intent": "kavak_info",
+    "expected_tools": ["kavak_kb"],
+    "expected_response_contains": ["garantía", "3 meses"],
+    "validation": {
+      "should_use_kavak_kb": true,
+      "should_not_hallucinate": true
+    }
+  },
+  {
+    "id": 3,
+    "user_input": "Cuánto sería la mensualidad de un auto de 500 mil pesos con enganche de 100 mil a 5 años?",
+    "expected_intent": "financing",
+    "expected_tools": ["financing_tool"],
+    "expected_response_contains": ["mensualidad"],
+    "validation": {
+      "should_use_financing_tool": true,
+      "should_calculate_correctly": true
+    }
+  },
+  {
+    "id": 4,
+    "user_input": "Busco un Mazda 3 de 2018 en adelante, no más de 300 mil pesos",
+    "expected_intent": "search_car",
+    "expected_tools": ["search_catalog"],
+    "expected_response_contains": ["Mazda 3"],
+    "validation": {
+      "should_use_search_catalog": true,
+      "should_filter_by_price": true,
+      "should_filter_by_year": true
+    }
+  },
+  {
+    "id": 5,
+    "user_input": "Dónde están las sedes de Kavak?",
+    "expected_intent": "kavak_info",
+    "expected_tools": ["kavak_kb"],
+    "expected_response_contains": ["sede", "Ciudad de México", "Monterrey"],
+    "validation": {
+      "should_use_kavak_kb": true,
+      "should_not_hallucinate": true
+    }
+  },
+  {
+    "id": 6,
+    "user_input": "Quiero un BMW X3",
+    "expected_intent": "search_car",
+    "expected_tools": ["search_catalog"],
+    "expected_response_contains": ["BMW", "X3"],
+    "validation": {
+      "should_use_search_catalog": true,
+      "should_find_bmw_x3": true
+    }
+  },
+  {
+    "id": 7,
+    "user_input": "Cuál es el proceso para comprar un auto?",
+    "expected_intent": "kavak_info",
+    "expected_tools": ["kavak_kb"],
+    "expected_response_contains": ["proceso", "catálogo", "videollamada"],
+    "validation": {
+      "should_use_kavak_kb": true,
+      "should_not_hallucinate": true
+    }
+  },
+  {
+    "id": 8,
+    "user_input": "Busco un auto con menos de 50 mil km",
+    "expected_intent": "search_car",
+    "expected_tools": ["search_catalog"],
+    "expected_response_contains": ["km"],
+    "validation": {
+      "should_use_search_catalog": true,
+      "should_filter_by_km": true
+    }
+  },
+  {
+    "id": 9,
+    "user_input": "Qué beneficios tiene comprar con Kavak?",
+    "expected_intent": "kavak_info",
+    "expected_tools": ["kavak_kb"],
+    "expected_response_contains": ["beneficio", "certificado", "garantía"],
+    "validation": {
+      "should_use_kavak_kb": true,
+      "should_not_hallucinate": true
+    }
+  },
+  {
+    "id": 10,
+    "user_input": "Necesito financiamiento para un auto de 400 mil, enganche de 20% a 4 años",
+    "expected_intent": "financing",
+    "expected_tools": ["financing_tool"],
+    "expected_response_contains": ["mensualidad", "4 años"],
+    "validation": {
+      "should_use_financing_tool": true,
+      "should_calculate_correctly": true,
+      "should_handle_percentage": true
+    }
+  }
+]
+
